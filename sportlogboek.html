@@ -720,21 +720,21 @@
           sc = String(scoreNum);
         }
 
-        startStr = dto.sleepStartTimestampLocal != null
-          ? fmtClock(dto.sleepStartTimestampLocal, true)
-          : fmtClock(dto.sleepStartTimestampGMT, false);
-        endStr = dto.sleepEndTimestampLocal != null
-          ? fmtClock(dto.sleepEndTimestampLocal, true)
-          : fmtClock(dto.sleepEndTimestampGMT, false);
+        startStr = dto.sleepStartTimestampGMT != null
+          ? fmtClock(dto.sleepStartTimestampGMT, false)
+          : fmtClock(dto.sleepStartTimestampLocal, true);
+        endStr = dto.sleepEndTimestampGMT != null
+          ? fmtClock(dto.sleepEndTimestampGMT, false)
+          : fmtClock(dto.sleepEndTimestampLocal, true);
       }
 
       if ((!startStr || !endStr) && hrvData && typeof hrvData === "object") {
-        startStr = startStr || (hrvData.sleepStartTimestampLocal != null
-          ? fmtClock(hrvData.sleepStartTimestampLocal, true)
-          : fmtClock(hrvData.sleepStartTimestampGMT, false));
-        endStr = endStr || (hrvData.sleepEndTimestampLocal != null
-          ? fmtClock(hrvData.sleepEndTimestampLocal, true)
-          : fmtClock(hrvData.sleepEndTimestampGMT, false));
+        startStr = startStr || (hrvData.sleepStartTimestampGMT != null
+          ? fmtClock(hrvData.sleepStartTimestampGMT, false)
+          : fmtClock(hrvData.sleepStartTimestampLocal, true));
+        endStr = endStr || (hrvData.sleepEndTimestampGMT != null
+          ? fmtClock(hrvData.sleepEndTimestampGMT, false)
+          : fmtClock(hrvData.sleepEndTimestampLocal, true));
       }
 
       const windowTxt = (startStr && endStr)
