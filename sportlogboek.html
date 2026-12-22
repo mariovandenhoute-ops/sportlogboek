@@ -543,13 +543,18 @@
       return `${u}u ${String(m).padStart(2, "0")}m`;
     }
 
-    function fmtClock(val) {
+    function fmtClock(val, isLocalEpoch = false) {
       if (val == null || val === "") return null;
       if (typeof val === "number") {
         const ms = val > 1e11 ? val : val * 1000;
         const dt = new Date(ms);
         if (!Number.isNaN(dt.getTime())) {
-          return dt.toLocaleTimeString("nl-BE", { hour: "2-digit", minute: "2-digit", hour12: false });
+          return dt.toLocaleTimeString("nl-BE", {
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: false,
+            ...(isLocalEpoch ? { timeZone: "UTC" } : {})
+          });
         }
       }
       const s = String(val);
@@ -715,13 +720,21 @@
           sc = String(scoreNum);
         }
 
-        startStr = fmtClock(dto.sleepStartTimestampLocal ?? dto.sleepStartTimestampGMT);
-        endStr = fmtClock(dto.sleepEndTimestampLocal ?? dto.sleepEndTimestampGMT);
+        startStr = dto.sleepStartTimestampLocal != null
+          ? fmtClock(dto.sleepStartTimestampLocal, true)
+          : fmtClock(dto.sleepStartTimestampGMT, false);
+        endStr = dto.sleepEndTimestampLocal != null
+          ? fmtClock(dto.sleepEndTimestampLocal, true)
+          : fmtClock(dto.sleepEndTimestampGMT, false);
       }
 
       if ((!startStr || !endStr) && hrvData && typeof hrvData === "object") {
-        startStr = startStr || fmtClock(hrvData.sleepStartTimestampLocal ?? hrvData.sleepStartTimestampGMT);
-        endStr = endStr || fmtClock(hrvData.sleepEndTimestampLocal ?? hrvData.sleepEndTimestampGMT);
+        startStr = startStr || (hrvData.sleepStartTimestampLocal != null
+          ? fmtClock(hrvData.sleepStartTimestampLocal, true)
+          : fmtClock(hrvData.sleepStartTimestampGMT, false));
+        endStr = endStr || (hrvData.sleepEndTimestampLocal != null
+          ? fmtClock(hrvData.sleepEndTimestampLocal, true)
+          : fmtClock(hrvData.sleepEndTimestampGMT, false));
       }
 
       const windowTxt = (startStr && endStr)
