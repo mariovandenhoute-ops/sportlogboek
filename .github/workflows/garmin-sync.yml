@@ -1,0 +1,44 @@
+name: Sync Garmin Archive
+
+on:
+  schedule:
+    - cron: "0 * * * *" # Elk heel uur (UTC)
+  workflow_dispatch: # Handmatig starten via de Actions-tab
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install garminconnect
+
+      - name: Run garmin_sync.py
+        env:
+          GARMIN_EMAIL: ${{ secrets.GARMIN_EMAIL }}
+          GARMIN_PASSWORD: ${{ secrets.GARMIN_PASSWORD }}
+        run: python garmin_sync.py
+
+      - name: Commit and push updated garmin_archive.json
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add garmin_archive.json
+          if git diff --staged --quiet; then
+            echo "Geen wijzigingen in garmin_archive.json"
+          else
+            git commit -m "Auto-update garmin_archive.json"
+            git push
+          fi
