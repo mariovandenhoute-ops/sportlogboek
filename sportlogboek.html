@@ -18,6 +18,9 @@
       --rd: #c084fc;
       --slp: #38bdf8;
       --wt: #f59e0b;
+      --hrv: #2dd4bf;
+      --cal: #fb923c;
+      --str: #f472b6;
       --act: #fbbf24;
       --ok: #4ade80;
       --warn: #facc15;
@@ -26,7 +29,7 @@
     body {
       margin: 0;
       padding: 1.25rem 1rem 3rem;
-      max-width: 1120px;
+      max-width: 1180px;
       margin-inline: auto;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background:
@@ -157,7 +160,7 @@
     }
     .summary-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.55rem;
     }
     @media (max-width: 719px) {
@@ -169,7 +172,7 @@
         gap: 0.5rem;
       }
       .summary-grid .sum-box {
-        flex: 0 0 132px;
+        flex: 0 0 142px;
         scroll-snap-align: start;
       }
     }
@@ -254,7 +257,7 @@
 
     .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.55rem;
       margin-bottom: 0.8rem;
     }
@@ -267,7 +270,7 @@
         gap: 0.5rem;
       }
       .metrics-grid .metric {
-        flex: 0 0 136px;
+        flex: 0 0 144px;
         scroll-snap-align: start;
       }
     }
@@ -293,6 +296,9 @@
     .m-rd::before { background: var(--rd); }
     .m-slp::before { background: var(--slp); }
     .m-wt::before { background: var(--wt); }
+    .m-hrv::before { background: var(--hrv); }
+    .m-cal::before { background: var(--cal); }
+    .m-str::before { background: var(--str); }
 
     .metric-label {
       font-size: 0.72rem;
@@ -311,6 +317,9 @@
     .m-rd .metric-label { color: #d8b4fe; }
     .m-slp .metric-label { color: #7dd3fc; }
     .m-wt .metric-label { color: #fcd34d; }
+    .m-hrv .metric-label { color: #5eead4; }
+    .m-cal .metric-label { color: #fdba74; }
+    .m-str .metric-label { color: #f9a8d4; }
 
     .metric-val {
       font-size: 1rem;
@@ -548,6 +557,12 @@
       return m ? m[1] : null;
     }
 
+    function numOrNull(v) {
+      if (v == null || v === "" || typeof v === "boolean") return null;
+      const n = Number(v);
+      return Number.isNaN(n) ? null : n;
+    }
+
     function normalizeWeightValue(rawNum) {
       const n = Number(rawNum);
       if (Number.isNaN(n) || n <= 0) return null;
@@ -716,6 +731,58 @@
       return { score: sc, scoreNum, detailText: windowTxt };
     }
 
+    function pickHrv(entry) {
+      const hrvObj = entry && typeof entry.hrv === "object" ? entry.hrv : {};
+      const sum = hrvObj && typeof hrvObj.hrvSummary === "object" ? hrvObj.hrvSummary : {};
+      const lastRaw = numOrNull(entry?.hrv_last_night ?? sum.lastNightAvg ?? sum.lastNight5MinHigh ?? hrvObj.lastNightAvg);
+      const weekRaw = numOrNull(entry?.hrv_weekly_avg ?? sum.weeklyAvg ?? hrvObj.weeklyAvg);
+      const status = String(entry?.hrv_status ?? sum.status ?? hrvObj.status ?? "").trim();
+
+      const lastNum = lastRaw != null ? Math.round(lastRaw) : null;
+      const weekNum = weekRaw != null ? Math.round(weekRaw) : null;
+      const parts = [];
+      if (weekNum != null) parts.push(`7d: ${weekNum} ms`);
+      if (status) parts.push(status);
+
+      return {
+        valText: lastNum != null ? `${lastNum} ms` : "—",
+        num: lastNum,
+        subText: parts.join(" · ") || "—"
+      };
+    }
+
+    function pickCalories(entry, stats) {
+      const s = stats || {};
+      const totalRaw = numOrNull(entry?.calories_total ?? s.totalKilocalories);
+      const activeRaw = numOrNull(entry?.calories_active ?? s.activeKilocalories);
+
+      const totalNum = totalRaw != null ? Math.round(totalRaw) : null;
+      const activeNum = activeRaw != null ? Math.round(activeRaw) : null;
+
+      return {
+        valText: totalNum != null ? `${totalNum} kcal` : "—",
+        num: totalNum,
+        activeNum,
+        subText: activeNum != null ? `Actief: ${activeNum} kcal` : "—"
+      };
+    }
+
+    function pickStress(entry, stats) {
+      const s = stats || {};
+      const strObj = entry && typeof entry.stress === "object" ? entry.stress : {};
+      const avgRaw = numOrNull(entry?.stress_avg ?? s.averageStressLevel ?? strObj.averageStressLevel);
+      const maxRaw = numOrNull(entry?.stress_max ?? s.maxStressLevel ?? strObj.maxStressLevel);
+
+      const avgNum = avgRaw != null ? Math.round(avgRaw) : null;
+      const maxNum = maxRaw != null ? Math.round(maxRaw) : null;
+
+      return {
+        valText: avgNum != null ? String(avgNum) : "—",
+        num: avgNum,
+        subText: maxNum != null ? `Max: ${maxNum}` : "—"
+      };
+    }
+
     function avg(arr, decimals = 0) {
       if (!arr.length) return null;
       const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
@@ -878,6 +945,9 @@
       const rdVals = [];
       const slpVals = [];
       const wtVals = [];
+      const hrvVals = [];
+      const calVals = [];
+      const strVals = [];
       let totalActs = 0;
       let totalKm = 0;
       let totalDurSec = 0;
@@ -898,6 +968,13 @@
         const kg = weightByDay[d] ?? null;
         if (kg != null) wtVals.push(kg);
 
+        const hrv = pickHrv(entry);
+        if (hrv.num != null) hrvVals.push(hrv.num);
+        const cal = pickCalories(entry, stats);
+        if (cal.num != null) calVals.push(cal.num);
+        const str = pickStress(entry, stats);
+        if (str.num != null) strVals.push(str.num);
+
         const dayActs = actsByDay[d] || [];
         totalActs += dayActs.length;
         for (const a of dayActs) {
@@ -913,6 +990,10 @@
         const avgRd = avg(rdVals, 0);
         const avgSlp = avg(slpVals, 0);
         const avgWt = avg(wtVals, 1);
+        const avgHrv = avg(hrvVals, 0);
+        const avgCal = avg(calVals, 0);
+        const avgStr = avg(strVals, 0);
+
         const wtDiff = wtVals.length >= 2
           ? Number((wtVals[wtVals.length - 1] - wtVals[0]).toFixed(1))
           : null;
@@ -953,6 +1034,21 @@
               <div class="sum-val">${avgWt != null ? `${avgWt.toFixed(1)} kg` : "—"}</div>
               <div class="sum-sub">${esc(wtDiffTxt)}</div>
             </div>
+            <div class="sum-box">
+              <div class="sum-label">〰️ Gem. HRV</div>
+              <div class="sum-val">${avgHrv != null ? `${avgHrv} ms` : "—"}</div>
+              <div class="sum-sub">${hrvVals.length} dagen</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">🔥 Gem. Calorieën</div>
+              <div class="sum-val">${avgCal != null ? `${avgCal} kcal` : "—"}</div>
+              <div class="sum-sub">${calVals.length} dagen</div>
+            </div>
+            <div class="sum-box">
+              <div class="sum-label">🧠 Gem. Stress</div>
+              <div class="sum-val">${avgStr != null ? avgStr : "—"}</div>
+              <div class="sum-sub">${strVals.length} dagen</div>
+            </div>
           </div>
         `;
       } else {
@@ -964,57 +1060,59 @@
       dagenList.innerHTML = visibleDates.length ? visibleDates.map(d => {
         const entry = dm[d] || {};
         const stats = entry.stats || {};
-        const rhr = stats.restingHeartRate != null ? `${Math.round(Number(stats.restingHeartRate))} bpm` : "—";
+        const rhr = stats.restingHeartRate != null && !Number.isNaN(Number(stats.restingHeartRate))
+          ? `${Math.round(Number(stats.restingHeartRate))} bpm`
+          : "—";
         const bb = pickBodyBattery(stats);
         const rd = pickReadiness(entry.readiness);
         const slp = pickSleep(entry.sleep, entry.hrv, rd.sleepScore);
-
         const kg = weightByDay[d] ?? null;
-        const kgVal = kg != null ? `${kg.toFixed(1)} kg` : "—";
+        const wtVal = kg != null ? `${kg.toFixed(1)} kg` : "—";
         const prevDayKg = findReferenceWeight(weightSeries, d, 1);
         const prevWeekKg = findReferenceWeight(weightSeries, d, 7);
         const prevMonthKg = findReferenceWeight(weightSeries, d, 30);
-        const wtSub = [
-          fmtDelta(kg, prevDayKg, "Dag"),
-          fmtDelta(kg, prevWeekKg, "7d"),
-          fmtDelta(kg, prevMonthKg, "30d")
-        ].join(" · ");
+        const wtSub = kg != null
+          ? `${fmtDelta(kg, prevDayKg, "Dag")} · ${fmtDelta(kg, prevWeekKg, "7d")} · ${fmtDelta(kg, prevMonthKg, "30d")}`
+          : "—";
+
+        const hrv = pickHrv(entry);
+        const cal = pickCalories(entry, stats);
+        const str = pickStress(entry, stats);
 
         const dayActs = actsByDay[d] || [];
-        const cnt = dayActs.length;
-
-        const btnLabel = cnt === 1 ? "🚴 1 activiteit" : `🚴 ${cnt} activiteiten`;
+        const actCount = dayActs.length;
         const isOpen = openDays.has(d);
-        const k = "day_" + d;
+        const noteVal = notes[d] ?? "";
 
-        const actsHtml = dayActs.map(a => {
-          const ak = "act_" + a.id;
-          return `
-            <div class="act-item">
-              <div class="act-top">
-                <div class="act-name">🏅 ${esc(a.naam)}</div>
-                <div class="act-sub">🕒 ${esc(a.dt)}</div>
+        const actsHtml = actCount ? `
+          <div id="acts_${esc(d)}" class="day-activities ${isOpen ? "open" : ""}">
+            ${dayActs.map(a => `
+              <div class="act-item">
+                <div class="act-top">
+                  <div class="act-name">🚴 ${esc(a.naam)}</div>
+                  <div class="act-sub">🕒 ${esc(a.dt)}</div>
+                </div>
+                <div class="act-sub">${esc(a.info)}</div>
               </div>
-              <div class="act-sub">${esc(a.info)}</div>
-              <div class="note-box">
-                <span class="note-prefix">💬</span>
-                <input class="note-in" data-note="${esc(ak)}" value="${esc(notes[ak] || "")}" placeholder="Commentaar bij sessie..." />
-                <button type="button" class="btn-save" onclick="saveKey('${esc(ak)}')">✓ Bewaar</button>
-              </div>
-            </div>
-          `;
-        }).join("");
+            `).join("")}
+          </div>
+        ` : "";
 
         return `
-          <div class="day-card">
+          <article class="day-card">
             <div class="day-head">
-              <button type="button" class="day-date-btn" onclick="jumpToPeriod('${esc(d)}')">📅 ${esc(fmtDatum(d))}</button>
+              <button type="button" class="day-date-btn" onclick="jumpToPeriod('${esc(d)}')" title="Filter op deze periode">
+                🗓️ ${esc(fmtDatum(d))}
+              </button>
               <button
                 type="button"
-                class="act-trigger ${cnt === 0 ? "zero" : ""}"
-                ${cnt === 0 ? "disabled" : `onclick="toggleDayActs('${esc(d)}')"`}
-              >${esc(btnLabel)}</button>
+                class="act-trigger ${actCount === 0 ? "zero" : ""}"
+                ${actCount === 0 ? "disabled" : `onclick="toggleDayActs('${esc(d)}')"`}
+              >
+                🚴 ${actCount} ${actCount === 1 ? "activiteit" : "activiteiten"}
+              </button>
             </div>
+
             <div class="metrics-grid">
               <div class="metric m-hr">
                 <div class="metric-label">❤ Rust HR</div>
@@ -1036,36 +1134,100 @@
               </div>
               <div class="metric m-wt">
                 <div class="metric-label">⚖️ Gewicht</div>
-                <div class="metric-val">${esc(kgVal)}</div>
+                <div class="metric-val">${esc(wtVal)}</div>
                 <div class="metric-sub">${esc(wtSub)}</div>
               </div>
+              <div class="metric m-hrv">
+                <div class="metric-label">〰️ HRV</div>
+                <div class="metric-val">${esc(hrv.valText)}</div>
+                <div class="metric-sub">${esc(hrv.subText)}</div>
+              </div>
+              <div class="metric m-cal">
+                <div class="metric-label">🔥 Calorieën</div>
+                <div class="metric-val">${esc(cal.valText)}</div>
+                <div class="metric-sub">${esc(cal.subText)}</div>
+              </div>
+              <div class="metric m-str">
+                <div class="metric-label">🧠 Stress</div>
+                <div class="metric-val">${esc(str.valText)}</div>
+                <div class="metric-sub">${esc(str.subText)}</div>
+              </div>
             </div>
-            ${cnt > 0 ? `<div id="acts_${esc(d)}" class="day-activities ${isOpen ? "open" : ""}">${actsHtml}</div>` : ""}
+
+            ${actsHtml}
+
             <div class="note-box">
               <span class="note-prefix">📝</span>
-              <input class="note-in" data-note="${esc(k)}" value="${esc(notes[k] || "")}" placeholder="Notitie bij deze dag..." />
-              <button type="button" class="btn-save" onclick="saveKey('${esc(k)}')">✓ Bewaar</button>
+              <input
+                type="text"
+                class="note-in"
+                data-note="${esc(d)}"
+                value="${esc(noteVal)}"
+                placeholder="Notitie bij deze dag..."
+                onkeydown="if(event.key==='Enter'){saveKey('${esc(d)}');}"
+              />
+              <button type="button" class="btn-save" onclick="saveKey('${esc(d)}')">✓ Bewaar</button>
             </div>
-          </div>
+          </article>
         `;
-      }).join("") : `<div class="day-card meta-line">Geen daggegevens gevonden voor deze periode.</div>`;
+      }).join("") : `<div class="day-card">Geen gegevens gevonden voor de gekozen periode.</div>`;
 
-      const tijd = new Date().toLocaleTimeString("nl-BE", { hour12: false });
-      bronInfoEl.textContent = `📄 ${label} · 🕒 ${tijd}`;
+      const lastSyncRaw = raw?.meta?.last_sync || raw?.meta?.lastSyncTimestampGMT || "";
+      const syncClock = fmtClock(lastSyncRaw) || (lastSyncRaw ? String(lastSyncRaw).slice(11, 19) : "");
+      bronInfoEl.textContent = `📄 ${label}${syncClock ? ` · 🕒 ${syncClock}` : ""} · ${visibleDates.length}/${allAscDates.length}d · 🚴 ${actRaw.length}`;
       statusEl.className = "status-ok";
-      statusEl.textContent = `📅 ${visibleDates.length}/${allAscDates.length}d · 🚴 ${totalActs}`;
+      statusEl.textContent = "";
     }
 
-    async function loadDefault() {
+    async function loadFromUrl() {
+      statusEl.className = "status-ok";
+      statusEl.textContent = "⏳ Laden...";
       try {
-        const res = await fetch(`./garmin_archive.json?t=${Date.now()}`, { cache: "no-store" });
+        const res = await fetch(`garmin_archive.json?t=${Date.now()}`, { cache: "no-store" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        parseAndRender(await res.json(), "garmin_archive.json");
+        const data = await res.json();
+        parseAndRender(data, "garmin_archive.json");
       } catch (err) {
         statusEl.className = "status-warn";
-        statusEl.textContent = `⚠ Fout (${err.message})`;
+        statusEl.textContent = `⚠️ ${err.message}`;
+        bronInfoEl.textContent = "Kon garmin_archive.json niet automatisch laden.";
       }
     }
+
+    document.getElementById("btnReload").addEventListener("click", loadFromUrl);
+
+    document.getElementById("filePick").addEventListener("change", e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          parseAndRender(parsed, file.name);
+        } catch (err) {
+          statusEl.className = "status-warn";
+          statusEl.textContent = `⚠️ Ongeldige JSON: ${err.message}`;
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    document.getElementById("btnExport").addEventListener("click", () => {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        notes,
+        archive: currentRaw || {}
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sportlogboek-backup-${toLocalIsoDate(new Date())}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      statusEl.className = "status-ok";
+      statusEl.textContent = "✓ Back-up gedownload";
+    });
 
     periodModeEl.addEventListener("change", () => {
       syncPeriodSelectors(currentAscDates);
@@ -1078,29 +1240,7 @@
       if (currentRaw) parseAndRender(currentRaw, currentLabel);
     });
 
-    document.getElementById("btnReload").addEventListener("click", loadDefault);
-
-    document.getElementById("filePick").addEventListener("change", async e => {
-      const f = e.target.files?.[0];
-      if (!f) return;
-      try {
-        parseAndRender(JSON.parse(await f.text()), f.name);
-      } catch (err) {
-        statusEl.className = "status-warn";
-        statusEl.textContent = `⚠ Ongeldige JSON (${err.message})`;
-      }
-    });
-
-    document.getElementById("btnExport").addEventListener("click", () => {
-      const blob = new Blob([JSON.stringify(notes, null, 2)], { type: "application/json" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `sportlogboek_notities_${new Date().toISOString().slice(0, 10)}.json`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    });
-
-    loadDefault();
+    loadFromUrl();
   </script>
 </body>
 </html>
