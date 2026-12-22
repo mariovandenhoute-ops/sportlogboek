@@ -886669,10 +886669,10 @@
     },
     "2026-12-22": {
       "userProfileId": 2033426,
-      "totalKilocalories": 1274.0,
+      "totalKilocalories": 1368.0,
       "activeKilocalories": 15.0,
-      "bmrKilocalories": 1259.0,
-      "wellnessKilocalories": 1274.0,
+      "bmrKilocalories": 1353.0,
+      "wellnessKilocalories": 1368.0,
       "burnedKilocalories": null,
       "consumedKilocalories": null,
       "remainingKilocalories": null,
@@ -886692,13 +886692,13 @@
       "dailyStepGoal": 2500,
       "wellnessStartTimeGmt": "2026-12-21T23:00:00.0",
       "wellnessStartTimeLocal": "2026-12-22T00:00:00.0",
-      "wellnessEndTimeGmt": "2026-12-22T14:08:00.0",
-      "wellnessEndTimeLocal": "2026-12-22T15:08:00.0",
-      "durationInMilliseconds": 54480000,
+      "wellnessEndTimeGmt": "2026-12-22T15:16:00.0",
+      "wellnessEndTimeLocal": "2026-12-22T16:16:00.0",
+      "durationInMilliseconds": 58560000,
       "wellnessDescription": null,
       "highlyActiveSeconds": 167,
       "activeSeconds": 230,
-      "sedentarySeconds": 25731,
+      "sedentarySeconds": 29811,
       "sleepingSeconds": 28352,
       "includesWellnessData": true,
       "includesActivityData": false,
@@ -886719,32 +886719,32 @@
       "source": "GARMIN",
       "averageStressLevel": 33,
       "maxStressLevel": 98,
-      "stressDuration": 24900,
-      "restStressDuration": 22200,
+      "stressDuration": 27780,
+      "restStressDuration": 22860,
       "activityStressDuration": 1620,
-      "uncategorizedStressDuration": 5760,
-      "totalStressDuration": 54480,
-      "lowStressDuration": 17160,
-      "mediumStressDuration": 4860,
+      "uncategorizedStressDuration": 6300,
+      "totalStressDuration": 58560,
+      "lowStressDuration": 19020,
+      "mediumStressDuration": 5880,
       "highStressDuration": 2880,
-      "stressPercentage": 45.7,
-      "restStressPercentage": 40.75,
-      "activityStressPercentage": 2.97,
-      "uncategorizedStressPercentage": 10.57,
-      "lowStressPercentage": 31.5,
-      "mediumStressPercentage": 8.92,
-      "highStressPercentage": 5.29,
+      "stressPercentage": 47.44,
+      "restStressPercentage": 39.04,
+      "activityStressPercentage": 2.77,
+      "uncategorizedStressPercentage": 10.76,
+      "lowStressPercentage": 32.48,
+      "mediumStressPercentage": 10.04,
+      "highStressPercentage": 4.92,
       "stressQualifier": "UNKNOWN",
-      "measurableAwakeDuration": 20460,
+      "measurableAwakeDuration": 24000,
       "measurableAsleepDuration": 28260,
-      "lastSyncTimestampGMT": "2026-12-22T14:08:11.489",
+      "lastSyncTimestampGMT": "2026-12-22T15:16:10.182",
       "minAvgHeartRate": 44,
       "maxAvgHeartRate": 95,
       "bodyBatteryChargedValue": 40,
-      "bodyBatteryDrainedValue": 31,
+      "bodyBatteryDrainedValue": 34,
       "bodyBatteryHighestValue": 75,
       "bodyBatteryLowestValue": 35,
-      "bodyBatteryMostRecentValue": 45,
+      "bodyBatteryMostRecentValue": 42,
       "bodyBatteryDuringSleep": 39,
       "bodyBatteryAtWakeTime": 74,
       "bodyBatteryVersion": 3.0,
@@ -886770,8 +886770,8 @@
       },
       "highestRespirationValue": 19.0,
       "lowestRespirationValue": 6.0,
-      "latestRespirationValue": 14.0,
-      "latestRespirationTimeGMT": "2026-12-22T14:08:00.0",
+      "latestRespirationValue": 12.0,
+      "latestRespirationTimeGMT": "2026-12-22T15:16:00.0",
       "respirationAlgorithmVersion": 200,
       "date": "2026-12-22",
       "bodyBatteryActivityEventList": [
@@ -900455,7 +900455,7 @@
       "hrv_last_night": 55,
       "hrv_weekly_avg": 88,
       "hrv_status": "BALANCED",
-      "calories_total": 1274.0,
+      "calories_total": 1368.0,
       "calories_active": 15.0,
       "stress_avg": 33,
       "stress_max": 98,
@@ -900465,10 +900465,10 @@
       "readiness_score": 92,
       "stats": {
         "userProfileId": 2033426,
-        "totalKilocalories": 1274.0,
+        "totalKilocalories": 1368.0,
         "activeKilocalories": 15.0,
-        "bmrKilocalories": 1259.0,
-        "wellnessKilocalories": 1274.0,
+        "bmrKilocalories": 1353.0,
+        "wellnessKilocalories": 1368.0,
         "burnedKilocalories": null,
         "consumedKilocalories": null,
         "remainingKilocalories": null,
@@ -900488,13 +900488,13 @@
         "dailyStepGoal": 2500,
         "wellnessStartTimeGmt": "2026-12-21T23:00:00.0",
         "wellnessStartTimeLocal": "2026-12-22T00:00:00.0",
-        "wellnessEndTimeGmt": "2026-12-22T14:08:00.0",
-        "wellnessEndTimeLocal": "2026-12-22T15:08:00.0",
-        "durationInMilliseconds": 54480000,
+        "wellnessEndTimeGmt": "2026-12-22T15:16:00.0",
+        "wellnessEndTimeLocal": "2026-12-22T16:16:00.0",
+        "durationInMilliseconds": 58560000,
         "wellnessDescription": null,
         "highlyActiveSeconds": 167,
         "activeSeconds": 230,
-        "sedentarySeconds": 25731,
+        "sedentarySeconds": 29811,
         "sleepingSeconds": 28352,
         "includesWellnessData": true,
         "includesActivityData": false,
@@ -900515,32 +900515,32 @@
         "source": "GARMIN",
         "averageStressLevel": 33,
         "maxStressLevel": 98,
-        "stressDuration": 24900,
-        "restStressDuration": 22200,
+        "stressDuration": 27780,
+        "restStressDuration": 22860,
         "activityStressDuration": 1620,
-        "uncategorizedStressDuration": 5760,
-        "totalStressDuration": 54480,
-        "lowStressDuration": 17160,
-        "mediumStressDuration": 4860,
+        "uncategorizedStressDuration": 6300,
+        "totalStressDuration": 58560,
+        "lowStressDuration": 19020,
+        "mediumStressDuration": 5880,
         "highStressDuration": 2880,
-        "stressPercentage": 45.7,
-        "restStressPercentage": 40.75,
-        "activityStressPercentage": 2.97,
-        "uncategorizedStressPercentage": 10.57,
-        "lowStressPercentage": 31.5,
-        "mediumStressPercentage": 8.92,
-        "highStressPercentage": 5.29,
+        "stressPercentage": 47.44,
+        "restStressPercentage": 39.04,
+        "activityStressPercentage": 2.77,
+        "uncategorizedStressPercentage": 10.76,
+        "lowStressPercentage": 32.48,
+        "mediumStressPercentage": 10.04,
+        "highStressPercentage": 4.92,
         "stressQualifier": "UNKNOWN",
-        "measurableAwakeDuration": 20460,
+        "measurableAwakeDuration": 24000,
         "measurableAsleepDuration": 28260,
-        "lastSyncTimestampGMT": "2026-12-22T14:08:11.489",
+        "lastSyncTimestampGMT": "2026-12-22T15:16:10.182",
         "minAvgHeartRate": 44,
         "maxAvgHeartRate": 95,
         "bodyBatteryChargedValue": 40,
-        "bodyBatteryDrainedValue": 31,
+        "bodyBatteryDrainedValue": 34,
         "bodyBatteryHighestValue": 75,
         "bodyBatteryLowestValue": 35,
-        "bodyBatteryMostRecentValue": 45,
+        "bodyBatteryMostRecentValue": 42,
         "bodyBatteryDuringSleep": 39,
         "bodyBatteryAtWakeTime": 74,
         "bodyBatteryVersion": 3.0,
@@ -900597,8 +900597,8 @@
         "avgWakingRespirationValue": 12.0,
         "highestRespirationValue": 19.0,
         "lowestRespirationValue": 6.0,
-        "latestRespirationValue": 14.0,
-        "latestRespirationTimeGMT": "2026-12-22T14:08:00.0",
+        "latestRespirationValue": 12.0,
+        "latestRespirationTimeGMT": "2026-12-22T15:16:00.0",
         "respirationAlgorithmVersion": 200
       },
       "sleep": {
@@ -911065,9 +911065,9 @@
         "userProfilePK": 2033426,
         "calendarDate": "2026-12-22",
         "startTimestampGMT": "2026-12-21T23:00:00.0",
-        "endTimestampGMT": "2026-12-22T14:08:00.0",
+        "endTimestampGMT": "2026-12-22T15:16:00.0",
         "startTimestampLocal": "2026-12-22T00:00:00.0",
-        "endTimestampLocal": "2026-12-22T15:08:00.0",
+        "endTimestampLocal": "2026-12-22T16:16:00.0",
         "maxStressLevel": 98,
         "avgStressLevel": 33,
         "stressChartValueOffset": 1,
@@ -912293,7 +912293,99 @@
           ],
           [
             1797948360000,
-            57
+            58
+          ],
+          [
+            1797948540000,
+            62
+          ],
+          [
+            1797948720000,
+            64
+          ],
+          [
+            1797948900000,
+            34
+          ],
+          [
+            1797949080000,
+            40
+          ],
+          [
+            1797949260000,
+            63
+          ],
+          [
+            1797949440000,
+            30
+          ],
+          [
+            1797949620000,
+            37
+          ],
+          [
+            1797949800000,
+            31
+          ],
+          [
+            1797949980000,
+            24
+          ],
+          [
+            1797950160000,
+            -1
+          ],
+          [
+            1797950340000,
+            44
+          ],
+          [
+            1797950520000,
+            37
+          ],
+          [
+            1797950700000,
+            27
+          ],
+          [
+            1797950880000,
+            25
+          ],
+          [
+            1797951060000,
+            20
+          ],
+          [
+            1797951240000,
+            25
+          ],
+          [
+            1797951420000,
+            31
+          ],
+          [
+            1797951600000,
+            31
+          ],
+          [
+            1797951780000,
+            28
+          ],
+          [
+            1797951960000,
+            30
+          ],
+          [
+            1797952140000,
+            30
+          ],
+          [
+            1797952320000,
+            61
+          ],
+          [
+            1797952500000,
+            66
           ]
         ],
         "bodyBatteryValueDescriptorsDTOList": [
@@ -914132,6 +914224,144 @@
             "MEASURED",
             45,
             3.0
+          ],
+          [
+            1797948540000,
+            "MEASURED",
+            45,
+            3.0
+          ],
+          [
+            1797948720000,
+            "MEASURED",
+            45,
+            3.0
+          ],
+          [
+            1797948900000,
+            "MEASURED",
+            45,
+            3.0
+          ],
+          [
+            1797949080000,
+            "MEASURED",
+            44,
+            3.0
+          ],
+          [
+            1797949260000,
+            "MEASURED",
+            44,
+            3.0
+          ],
+          [
+            1797949440000,
+            "MEASURED",
+            44,
+            3.0
+          ],
+          [
+            1797949620000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797949800000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797949980000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797950160000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797950340000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797950520000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797950700000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797950880000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797951060000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797951240000,
+            "MEASURED",
+            43,
+            3.0
+          ],
+          [
+            1797951420000,
+            "MEASURED",
+            42,
+            3.0
+          ],
+          [
+            1797951600000,
+            "MEASURED",
+            42,
+            3.0
+          ],
+          [
+            1797951780000,
+            "MEASURED",
+            42,
+            3.0
+          ],
+          [
+            1797951960000,
+            "MEASURED",
+            42,
+            3.0
+          ],
+          [
+            1797952140000,
+            "MEASURED",
+            42,
+            3.0
+          ],
+          [
+            1797952320000,
+            "MEASURED",
+            42,
+            3.0
+          ],
+          [
+            1797952500000,
+            "MEASURED",
+            42,
+            3.0
           ]
         ]
       },
@@ -914139,35 +914369,35 @@
         {
           "date": "2026-12-22",
           "charged": 40,
-          "drained": 31,
+          "drained": 34,
           "startTimestampGMT": "2026-12-21T23:00:00.0",
-          "endTimestampGMT": "2026-12-22T14:08:00.0",
+          "endTimestampGMT": "2026-12-22T15:16:00.0",
           "startTimestampLocal": "2026-12-22T00:00:00.0",
-          "endTimestampLocal": "2026-12-22T15:08:00.0",
+          "endTimestampLocal": "2026-12-22T16:16:00.0",
           "bodyBatteryValuesArray": [
             [
               1797894540000,
               35
             ],
             [
-              1797911820000,
-              59
+              1797913080000,
+              61
             ],
             [
-              1797912180000,
-              59
+              1797913620000,
+              61
             ],
             [
               1797922080000,
               74
             ],
             [
-              1797930360000,
-              65
+              1797933240000,
+              61
             ],
             [
-              1797948360000,
-              45
+              1797951420000,
+              42
             ]
           ],
           "bodyBatteryValueDescriptorDTOList": [
@@ -933767,7 +933997,7 @@
     }
   },
   "meta": {
-    "last_sync": "2026-12-22T14:24:49.132007+00:00",
-    "lastSyncTimestampGMT": "2026-12-22T14:08:11.489"
+    "last_sync": "2026-12-22T15:33:34.094191+00:00",
+    "lastSyncTimestampGMT": "2026-12-22T15:16:10.182"
   }
 }
