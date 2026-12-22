@@ -510,27 +510,27 @@
     const DAGEN_KORT = ["Zo", "Ma", "Di", "Wo", "Do", "Vr", "Za"];
     const MAANDEN_KORT = ["Jan", "Feb", "Mrt", "Apr", "Mei", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dec"];
 
-    function toLocalIsoDate(dt) {
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, "0");
-      const d = String(dt.getDate()).padStart(2, "0");
+    function toLocalIsoDate(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
       return `${y}-${m}-${d}`;
     }
 
     function parseLocalDate(iso) {
       const parts = String(iso || "").split("-");
       if (parts.length !== 3) return null;
-      const dt = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
-      return Number.isNaN(dt.getTime()) ? null : dt;
+      const dateObj = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+      return Number.isNaN(dateObj.getTime()) ? null : dateObj;
     }
 
     function fmtDatum(iso) {
-      const dt = parseLocalDate(iso);
-      if (!dt) return iso;
-      const dagNaam = DAGEN_KORT[dt.getDay()];
-      const dagNr = String(dt.getDate());
-      const maandNaam = MAANDEN_KORT[dt.getMonth()];
-      const jaar2 = String(dt.getFullYear()).slice(-2);
+      const dateObj = parseLocalDate(iso);
+      if (!dateObj) return iso;
+      const dagNaam = DAGEN_KORT[dateObj.getDay()];
+      const dagNr = String(dateObj.getDate());
+      const maandNaam = MAANDEN_KORT[dateObj.getMonth()];
+      const jaar2 = String(dateObj.getFullYear()).slice(-2);
       return `${dagNaam} ${dagNr} ${maandNaam} ${jaar2}`;
     }
 
@@ -544,19 +544,20 @@
     }
 
     function fmtClock(val) {
-       if (val == null || val === "") return null;
-       if (typeof val === "number") {
-       const ms = val > 1e11 ? val : val * 1000;
-          if (!Number.isNaN(dt.getTime())) {
-            const u = String(dt.getHours()).padStart(2, "0");
-            const m = String(dt.getMinutes()).padStart(2, "0");
-      return `${u}:${m}`;
+      if (val == null || val === "") return null;
+      if (typeof val === "number") {
+        const ms = val > 1e11 ? val : val * 1000;
+        const dateObj = new Date(ms);
+        if (!Number.isNaN(dateObj.getTime())) {
+          const u = String(dateObj.getHours()).padStart(2, "0");
+          const m = String(dateObj.getMinutes()).padStart(2, "0");
+          return `${u}:${m}`;
+        }
+      }
+      const s = String(val);
+      const m = s.match(/T(\d{2}:\d{2})/);
+      return m ? m[1] : null;
     }
-  }
-  const s = String(val);
-  const m = s.match(/T(\d{2}:\d{2})/);
-  return m ? m[1] : null;
-}
 
     function numOrNull(v) {
       if (v == null || v === "" || typeof v === "boolean") return null;
@@ -618,11 +619,11 @@
           if (typeof item.calendarDate === "string" && /^\d{4}-\d{2}-\d{2}$/.test(item.calendarDate)) {
             dayStr = item.calendarDate;
           } else if (item.date) {
-            const dt = new Date(Number(item.date));
-            if (!Number.isNaN(dt.getTime())) dayStr = toLocalIsoDate(dt);
+            const dateObj = new Date(Number(item.date));
+            if (!Number.isNaN(dateObj.getTime())) dayStr = toLocalIsoDate(dateObj);
           } else if (item.timestampGMT) {
-            const dt = new Date(Number(item.timestampGMT));
-            if (!Number.isNaN(dt.getTime())) dayStr = toLocalIsoDate(dt);
+            const dateObj = new Date(Number(item.timestampGMT));
+            if (!Number.isNaN(dateObj.getTime())) dayStr = toLocalIsoDate(dateObj);
           }
           if (!dayStr) continue;
           const w = normalizeWeightValue(item.weight ?? item.weightKg ?? item.maxWeight);
@@ -716,21 +717,13 @@
           sc = String(scoreNum);
         }
 
-        startStr = dto.sleepStartTimestampGMT != null
-          ? fmtClock(dto.sleepStartTimestampGMT, false)
-          : fmtClock(dto.sleepStartTimestampLocal, true);
-        endStr = dto.sleepEndTimestampGMT != null
-          ? fmtClock(dto.sleepEndTimestampGMT, false)
-          : fmtClock(dto.sleepEndTimestampLocal, true);
+        startStr = fmtClock(dto.sleepStartTimestampGMT ?? dto.sleepStartTimestampLocal);
+        endStr = fmtClock(dto.sleepEndTimestampGMT ?? dto.sleepEndTimestampLocal);
       }
 
       if ((!startStr || !endStr) && hrvData && typeof hrvData === "object") {
-        startStr = startStr || (hrvData.sleepStartTimestampGMT != null
-          ? fmtClock(hrvData.sleepStartTimestampGMT, false)
-          : fmtClock(hrvData.sleepStartTimestampLocal, true));
-        endStr = endStr || (hrvData.sleepEndTimestampGMT != null
-          ? fmtClock(hrvData.sleepEndTimestampGMT, false)
-          : fmtClock(hrvData.sleepEndTimestampLocal, true));
+        startStr = startStr || fmtClock(hrvData.sleepStartTimestampGMT ?? hrvData.sleepStartTimestampLocal);
+        endStr = endStr || fmtClock(hrvData.sleepEndTimestampGMT ?? hrvData.sleepEndTimestampLocal);
       }
 
       const windowTxt = (startStr && endStr)
@@ -836,18 +829,18 @@
       if (mode === "last30") {
         const cutoffMs = anchorMs - 29 * 86400000;
         return sortedAscDates.filter(d => {
-          const dt = parseLocalDate(d);
-          if (!dt) return false;
-          const ms = dt.getTime();
+          const itemDt = parseLocalDate(d);
+          if (!itemDt) return false;
+          const ms = itemDt.getTime();
           return ms >= cutoffMs && ms <= anchorMs;
         });
       }
       if (mode === "last365") {
         const cutoffMs = anchorMs - 364 * 86400000;
         return sortedAscDates.filter(d => {
-          const dt = parseLocalDate(d);
-          if (!dt) return false;
-          const ms = dt.getTime();
+          const itemDt = parseLocalDate(d);
+          if (!itemDt) return false;
+          const ms = itemDt.getTime();
           return ms >= cutoffMs && ms <= anchorMs;
         });
       }
@@ -1215,7 +1208,7 @@
           parseAndRender(parsed, file.name);
         } catch (err) {
           statusEl.className = "status-warn";
-          statusEl.textContent = `⚠️ Ongeldige JSON: ${err.message}`;
+          statusEl.textContent = `⚠️ Fout bij laden: ${err.message}`;
         }
       };
       reader.readAsText(file);
